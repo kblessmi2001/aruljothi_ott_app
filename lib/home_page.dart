@@ -1,4 +1,8 @@
+import 'package:aruljothi_ott_app/login_page.dart';
+import 'package:aruljothi_ott_app/register_page.dart';
 import 'package:flutter/material.dart';
+
+import 'content_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -24,6 +28,9 @@ class HomePage extends StatelessWidget {
     'assets/jothi.png',
     'assets/jothi.png',
   ];
+
+  // Simulate authentication status
+  final bool isLoggedIn = false; // 🔹 Change this to true to test logged-in flow
 
   @override
   Widget build(BuildContext context) {
@@ -64,7 +71,7 @@ class HomePage extends StatelessWidget {
                 SizedBox(
                   height: 80,
                   child: Image(
-                    image: AssetImage('assets/lamp.png'), // Replace with actual logo
+                    image: AssetImage('assets/lamp.png'),
                   ),
                 )
               ],
@@ -84,20 +91,20 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
 
-            _buildSection("Sanmarka Sorpolivu", sanmarkaImagePaths),
+            _buildSection(context, "Sanmarka Sorpolivu", sanmarkaImagePaths),
             const SizedBox(height: 24),
 
-            _buildSection("Maruthuvam", maruthuvamImagePaths),
+            _buildSection(context, "Maruthuvam", maruthuvamImagePaths),
             const SizedBox(height: 24),
 
-            _buildSection("Songs", songsImagePaths),
+            _buildSection(context, "Songs", songsImagePaths),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildSection(String title, List<String> images) {
+  Widget _buildSection(BuildContext context, String title, List<String> images) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -118,19 +125,36 @@ class HomePage extends StatelessWidget {
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 6.0),
-                child: Container(
-                  width: 200,
-                  decoration: BoxDecoration(
-                    color: Colors.grey[900],
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(16),
-                    child: Image.asset(
-                      images[index],
-                      fit: BoxFit.contain,
-                      width: double.infinity,
-                      height: double.infinity,
+                child: GestureDetector(
+                  onTap: () {
+                    if (isLoggedIn) {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const ContentPage()),
+                      );
+                    } else {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                            builder: (context) => const LoginPage()),
+                      );
+                    }
+                  },
+                  child: Container(
+                    width: 200,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[900],
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.asset(
+                        images[index],
+                        fit: BoxFit.contain,
+                        width: double.infinity,
+                        height: double.infinity,
+                      ),
                     ),
                   ),
                 ),
